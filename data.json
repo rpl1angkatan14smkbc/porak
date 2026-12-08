@@ -808,9 +808,17 @@
    "i": 0,
    "h": 0,
    "a": 15,
-   "st": "upcoming",
-   "min": 0,
-   "ev": [],
+   "st": "finished",
+   "min": 90,
+   "ev": [
+    {
+     "min": 90,
+     "type": "goal",
+     "t": "a",
+     "p": "T. Dubois",
+     "a": "J. Santos"
+    }
+   ],
    "ph": 0,
    "pa": 0,
    "dt": "2026-12-12T17:00"

@@ -1,0 +1,1001 @@
+{
+ "teams": [
+  {
+   "id": 0,
+   "name": "Arsenal",
+   "players": [
+    {
+     "pos": "GK",
+     "name": "A. Silva"
+    },
+    {
+     "pos": "LB",
+     "name": "C. Okafor"
+    },
+    {
+     "pos": "CB",
+     "name": "E. Mendes"
+    },
+    {
+     "pos": "CB",
+     "name": "G. Hartley"
+    },
+    {
+     "pos": "RB",
+     "name": "J. Novak"
+    },
+    {
+     "pos": "CM",
+     "name": "L. Duarte"
+    },
+    {
+     "pos": "CM",
+     "name": "N. Ibrahim"
+    },
+    {
+     "pos": "CM",
+     "name": "R. Larsen"
+    },
+    {
+     "pos": "LW",
+     "name": "T. Moreau"
+    },
+    {
+     "pos": "ST",
+     "name": "B. Tanaka"
+    },
+    {
+     "pos": "RW",
+     "name": "D. Reyes"
+    }
+   ]
+  },
+  {
+   "id": 1,
+   "name": "Man City",
+   "players": [
+    {
+     "pos": "GK",
+     "name": "B. Kovac"
+    },
+    {
+     "pos": "LB",
+     "name": "D. Bianchi"
+    },
+    {
+     "pos": "CB",
+     "name": "F. Oyelaran"
+    },
+    {
+     "pos": "CB",
+     "name": "H. Haddad"
+    },
+    {
+     "pos": "RB",
+     "name": "K. Fischer"
+    },
+    {
+     "pos": "CM",
+     "name": "M. Costa"
+    },
+    {
+     "pos": "CM",
+     "name": "P. Nakamura"
+    },
+    {
+     "pos": "CM",
+     "name": "S. Walsh"
+    },
+    {
+     "pos": "LW",
+     "name": "A. Petrov"
+    },
+    {
+     "pos": "ST",
+     "name": "C. Santos"
+    },
+    {
+     "pos": "RW",
+     "name": "E. Mbeki"
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "name": "Liverpool",
+   "players": [
+    {
+     "pos": "GK",
+     "name": "C. Lindqvist"
+    },
+    {
+     "pos": "LB",
+     "name": "E. Ortega"
+    },
+    {
+     "pos": "CB",
+     "name": "G. Dubois"
+    },
+    {
+     "pos": "CB",
+     "name": "J. Rahman"
+    },
+    {
+     "pos": "RB",
+     "name": "L. Keller"
+    },
+    {
+     "pos": "CM",
+     "name": "N. Alvarez"
+    },
+    {
+     "pos": "CM",
+     "name": "R. Brandt"
+    },
+    {
+     "pos": "CM",
+     "name": "T. Yilmaz"
+    },
+    {
+     "pos": "LW",
+     "name": "B. Silva"
+    },
+    {
+     "pos": "ST",
+     "name": "D. Okafor"
+    },
+    {
+     "pos": "RW",
+     "name": "F. Mendes"
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "name": "Chelsea",
+   "players": [
+    {
+     "pos": "GK",
+     "name": "D. Hartley"
+    },
+    {
+     "pos": "LB",
+     "name": "F. Novak"
+    },
+    {
+     "pos": "CB",
+     "name": "H. Duarte"
+    },
+    {
+     "pos": "CB",
+     "name": "K. Ibrahim"
+    },
+    {
+     "pos": "RB",
+     "name": "M. Larsen"
+    },
+    {
+     "pos": "CM",
+     "name": "P. Moreau"
+    },
+    {
+     "pos": "CM",
+     "name": "S. Tanaka"
+    },
+    {
+     "pos": "CM",
+     "name": "A. Reyes"
+    },
+    {
+     "pos": "LW",
+     "name": "C. Kovac"
+    },
+    {
+     "pos": "ST",
+     "name": "E. Bianchi"
+    },
+    {
+     "pos": "RW",
+     "name": "G. Oyelaran"
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "name": "Tottenham",
+   "players": [
+    {
+     "pos": "GK",
+     "name": "E. Haddad"
+    },
+    {
+     "pos": "LB",
+     "name": "G. Fischer"
+    },
+    {
+     "pos": "CB",
+     "name": "J. Costa"
+    },
+    {
+     "pos": "CB",
+     "name": "L. Nakamura"
+    },
+    {
+     "pos": "RB",
+     "name": "N. Walsh"
+    },
+    {
+     "pos": "CM",
+     "name": "R. Petrov"
+    },
+    {
+     "pos": "CM",
+     "name": "T. Santos"
+    },
+    {
+     "pos": "CM",
+     "name": "B. Mbeki"
+    },
+    {
+     "pos": "LW",
+     "name": "D. Lindqvist"
+    },
+    {
+     "pos": "ST",
+     "name": "F. Ortega"
+    },
+    {
+     "pos": "RW",
+     "name": "H. Dubois"
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "name": "Man United",
+   "players": [
+    {
+     "pos": "GK",
+     "name": "F. Rahman"
+    },
+    {
+     "pos": "LB",
+     "name": "H. Keller"
+    },
+    {
+     "pos": "CB",
+     "name": "K. Alvarez"
+    },
+    {
+     "pos": "CB",
+     "name": "M. Brandt"
+    },
+    {
+     "pos": "RB",
+     "name": "P. Yilmaz"
+    },
+    {
+     "pos": "CM",
+     "name": "S. Silva"
+    },
+    {
+     "pos": "CM",
+     "name": "A. Okafor"
+    },
+    {
+     "pos": "CM",
+     "name": "C. Mendes"
+    },
+    {
+     "pos": "LW",
+     "name": "E. Hartley"
+    },
+    {
+     "pos": "ST",
+     "name": "G. Novak"
+    },
+    {
+     "pos": "RW",
+     "name": "J. Duarte"
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "name": "Newcastle",
+   "players": [
+    {
+     "pos": "GK",
+     "name": "G. Ibrahim"
+    },
+    {
+     "pos": "LB",
+     "name": "J. Larsen"
+    },
+    {
+     "pos": "CB",
+     "name": "L. Moreau"
+    },
+    {
+     "pos": "CB",
+     "name": "N. Tanaka"
+    },
+    {
+     "pos": "RB",
+     "name": "R. Reyes"
+    },
+    {
+     "pos": "CM",
+     "name": "T. Kovac"
+    },
+    {
+     "pos": "CM",
+     "name": "B. Bianchi"
+    },
+    {
+     "pos": "CM",
+     "name": "D. Oyelaran"
+    },
+    {
+     "pos": "LW",
+     "name": "F. Haddad"
+    },
+    {
+     "pos": "ST",
+     "name": "H. Fischer"
+    },
+    {
+     "pos": "RW",
+     "name": "K. Costa"
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "name": "Aston Villa",
+   "players": [
+    {
+     "pos": "GK",
+     "name": "H. Nakamura"
+    },
+    {
+     "pos": "LB",
+     "name": "K. Walsh"
+    },
+    {
+     "pos": "CB",
+     "name": "M. Petrov"
+    },
+    {
+     "pos": "CB",
+     "name": "P. Santos"
+    },
+    {
+     "pos": "RB",
+     "name": "S. Mbeki"
+    },
+    {
+     "pos": "CM",
+     "name": "A. Lindqvist"
+    },
+    {
+     "pos": "CM",
+     "name": "C. Ortega"
+    },
+    {
+     "pos": "CM",
+     "name": "E. Dubois"
+    },
+    {
+     "pos": "LW",
+     "name": "G. Rahman"
+    },
+    {
+     "pos": "ST",
+     "name": "J. Keller"
+    },
+    {
+     "pos": "RW",
+     "name": "L. Alvarez"
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "name": "Brighton",
+   "players": [
+    {
+     "pos": "GK",
+     "name": "J. Brandt"
+    },
+    {
+     "pos": "LB",
+     "name": "L. Yilmaz"
+    },
+    {
+     "pos": "CB",
+     "name": "N. Silva"
+    },
+    {
+     "pos": "CB",
+     "name": "R. Okafor"
+    },
+    {
+     "pos": "RB",
+     "name": "T. Mendes"
+    },
+    {
+     "pos": "CM",
+     "name": "B. Hartley"
+    },
+    {
+     "pos": "CM",
+     "name": "D. Novak"
+    },
+    {
+     "pos": "CM",
+     "name": "F. Duarte"
+    },
+    {
+     "pos": "LW",
+     "name": "H. Ibrahim"
+    },
+    {
+     "pos": "ST",
+     "name": "K. Larsen"
+    },
+    {
+     "pos": "RW",
+     "name": "M. Moreau"
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "name": "West Ham",
+   "players": [
+    {
+     "pos": "GK",
+     "name": "K. Tanaka"
+    },
+    {
+     "pos": "LB",
+     "name": "M. Reyes"
+    },
+    {
+     "pos": "CB",
+     "name": "P. Kovac"
+    },
+    {
+     "pos": "CB",
+     "name": "S. Bianchi"
+    },
+    {
+     "pos": "RB",
+     "name": "A. Oyelaran"
+    },
+    {
+     "pos": "CM",
+     "name": "C. Haddad"
+    },
+    {
+     "pos": "CM",
+     "name": "E. Fischer"
+    },
+    {
+     "pos": "CM",
+     "name": "G. Costa"
+    },
+    {
+     "pos": "LW",
+     "name": "J. Nakamura"
+    },
+    {
+     "pos": "ST",
+     "name": "L. Walsh"
+    },
+    {
+     "pos": "RW",
+     "name": "N. Petrov"
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "name": "Everton",
+   "players": [
+    {
+     "pos": "GK",
+     "name": "L. Santos"
+    },
+    {
+     "pos": "LB",
+     "name": "N. Mbeki"
+    },
+    {
+     "pos": "CB",
+     "name": "R. Lindqvist"
+    },
+    {
+     "pos": "CB",
+     "name": "T. Ortega"
+    },
+    {
+     "pos": "RB",
+     "name": "B. Dubois"
+    },
+    {
+     "pos": "CM",
+     "name": "D. Rahman"
+    },
+    {
+     "pos": "CM",
+     "name": "F. Keller"
+    },
+    {
+     "pos": "CM",
+     "name": "H. Alvarez"
+    },
+    {
+     "pos": "LW",
+     "name": "K. Brandt"
+    },
+    {
+     "pos": "ST",
+     "name": "M. Yilmaz"
+    },
+    {
+     "pos": "RW",
+     "name": "P. Silva"
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "name": "Fulham",
+   "players": [
+    {
+     "pos": "GK",
+     "name": "M. Okafor"
+    },
+    {
+     "pos": "LB",
+     "name": "P. Mendes"
+    },
+    {
+     "pos": "CB",
+     "name": "S. Hartley"
+    },
+    {
+     "pos": "CB",
+     "name": "A. Novak"
+    },
+    {
+     "pos": "RB",
+     "name": "C. Duarte"
+    },
+    {
+     "pos": "CM",
+     "name": "E. Ibrahim"
+    },
+    {
+     "pos": "CM",
+     "name": "G. Larsen"
+    },
+    {
+     "pos": "CM",
+     "name": "J. Moreau"
+    },
+    {
+     "pos": "LW",
+     "name": "L. Tanaka"
+    },
+    {
+     "pos": "ST",
+     "name": "N. Reyes"
+    },
+    {
+     "pos": "RW",
+     "name": "R. Kovac"
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "name": "Wolves",
+   "players": [
+    {
+     "pos": "GK",
+     "name": "N. Bianchi"
+    },
+    {
+     "pos": "LB",
+     "name": "R. Oyelaran"
+    },
+    {
+     "pos": "CB",
+     "name": "T. Haddad"
+    },
+    {
+     "pos": "CB",
+     "name": "B. Fischer"
+    },
+    {
+     "pos": "RB",
+     "name": "D. Costa"
+    },
+    {
+     "pos": "CM",
+     "name": "F. Nakamura"
+    },
+    {
+     "pos": "CM",
+     "name": "H. Walsh"
+    },
+    {
+     "pos": "CM",
+     "name": "K. Petrov"
+    },
+    {
+     "pos": "LW",
+     "name": "M. Santos"
+    },
+    {
+     "pos": "ST",
+     "name": "P. Mbeki"
+    },
+    {
+     "pos": "RW",
+     "name": "S. Lindqvist"
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "name": "Brentford",
+   "players": [
+    {
+     "pos": "GK",
+     "name": "P. Ortega"
+    },
+    {
+     "pos": "LB",
+     "name": "S. Dubois"
+    },
+    {
+     "pos": "CB",
+     "name": "A. Rahman"
+    },
+    {
+     "pos": "CB",
+     "name": "C. Keller"
+    },
+    {
+     "pos": "RB",
+     "name": "E. Alvarez"
+    },
+    {
+     "pos": "CM",
+     "name": "G. Brandt"
+    },
+    {
+     "pos": "CM",
+     "name": "J. Yilmaz"
+    },
+    {
+     "pos": "CM",
+     "name": "L. Silva"
+    },
+    {
+     "pos": "LW",
+     "name": "N. Okafor"
+    },
+    {
+     "pos": "ST",
+     "name": "R. Mendes"
+    },
+    {
+     "pos": "RW",
+     "name": "T. Hartley"
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "name": "Crystal Palace",
+   "players": [
+    {
+     "pos": "GK",
+     "name": "R. Novak"
+    },
+    {
+     "pos": "LB",
+     "name": "T. Duarte"
+    },
+    {
+     "pos": "CB",
+     "name": "B. Ibrahim"
+    },
+    {
+     "pos": "CB",
+     "name": "D. Larsen"
+    },
+    {
+     "pos": "RB",
+     "name": "F. Moreau"
+    },
+    {
+     "pos": "CM",
+     "name": "H. Tanaka"
+    },
+    {
+     "pos": "CM",
+     "name": "K. Reyes"
+    },
+    {
+     "pos": "CM",
+     "name": "M. Kovac"
+    },
+    {
+     "pos": "LW",
+     "name": "P. Bianchi"
+    },
+    {
+     "pos": "ST",
+     "name": "S. Oyelaran"
+    },
+    {
+     "pos": "RW",
+     "name": "A. Haddad"
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "name": "Leicester",
+   "players": [
+    {
+     "pos": "GK",
+     "name": "S. Fischer"
+    },
+    {
+     "pos": "LB",
+     "name": "A. Costa"
+    },
+    {
+     "pos": "CB",
+     "name": "C. Nakamura"
+    },
+    {
+     "pos": "CB",
+     "name": "E. Walsh"
+    },
+    {
+     "pos": "RB",
+     "name": "G. Petrov"
+    },
+    {
+     "pos": "CM",
+     "name": "J. Santos"
+    },
+    {
+     "pos": "CM",
+     "name": "L. Mbeki"
+    },
+    {
+     "pos": "CM",
+     "name": "N. Lindqvist"
+    },
+    {
+     "pos": "LW",
+     "name": "R. Ortega"
+    },
+    {
+     "pos": "ST",
+     "name": "T. Dubois"
+    },
+    {
+     "pos": "RW",
+     "name": "B. Rahman"
+    }
+   ]
+  }
+ ],
+ "matches": [
+  {
+   "id": 0,
+   "r": 0,
+   "i": 0,
+   "h": 0,
+   "a": 15,
+   "st": "upcoming",
+   "min": 0,
+   "ev": [],
+   "ph": 0,
+   "pa": 0,
+   "dt": "2026-12-12T17:00"
+  },
+  {
+   "id": 1,
+   "r": 0,
+   "i": 1,
+   "h": 1,
+   "a": 14,
+   "st": "upcoming",
+   "min": 0,
+   "ev": [],
+   "ph": 0,
+   "pa": 0,
+   "dt": "2026-12-12T20:00"
+  },
+  {
+   "id": 2,
+   "r": 0,
+   "i": 2,
+   "h": 2,
+   "a": 13,
+   "st": "upcoming",
+   "min": 0,
+   "ev": [],
+   "ph": 0,
+   "pa": 0,
+   "dt": "2026-12-12T17:00"
+  },
+  {
+   "id": 3,
+   "r": 0,
+   "i": 3,
+   "h": 3,
+   "a": 12,
+   "st": "upcoming",
+   "min": 0,
+   "ev": [],
+   "ph": 0,
+   "pa": 0,
+   "dt": "2026-12-12T20:00"
+  },
+  {
+   "id": 4,
+   "r": 0,
+   "i": 4,
+   "h": 4,
+   "a": 11,
+   "st": "upcoming",
+   "min": 0,
+   "ev": [],
+   "ph": 0,
+   "pa": 0,
+   "dt": "2026-12-13T17:00"
+  },
+  {
+   "id": 5,
+   "r": 0,
+   "i": 5,
+   "h": 5,
+   "a": 10,
+   "st": "upcoming",
+   "min": 0,
+   "ev": [],
+   "ph": 0,
+   "pa": 0,
+   "dt": "2026-12-13T20:00"
+  },
+  {
+   "id": 6,
+   "r": 0,
+   "i": 6,
+   "h": 6,
+   "a": 9,
+   "st": "upcoming",
+   "min": 0,
+   "ev": [],
+   "ph": 0,
+   "pa": 0,
+   "dt": "2026-12-13T17:00"
+  },
+  {
+   "id": 7,
+   "r": 0,
+   "i": 7,
+   "h": 7,
+   "a": 8,
+   "st": "upcoming",
+   "min": 0,
+   "ev": [],
+   "ph": 0,
+   "pa": 0,
+   "dt": "2026-12-13T20:00"
+  },
+  {
+   "id": 8,
+   "r": 1,
+   "i": 0,
+   "h": null,
+   "a": null,
+   "st": "upcoming",
+   "min": 0,
+   "ev": [],
+   "ph": 0,
+   "pa": 0,
+   "dt": "2026-12-19T17:00"
+  },
+  {
+   "id": 9,
+   "r": 1,
+   "i": 1,
+   "h": null,
+   "a": null,
+   "st": "upcoming",
+   "min": 0,
+   "ev": [],
+   "ph": 0,
+   "pa": 0,
+   "dt": "2026-12-19T20:00"
+  },
+  {
+   "id": 10,
+   "r": 1,
+   "i": 2,
+   "h": null,
+   "a": null,
+   "st": "upcoming",
+   "min": 0,
+   "ev": [],
+   "ph": 0,
+   "pa": 0,
+   "dt": "2026-12-20T17:00"
+  },
+  {
+   "id": 11,
+   "r": 1,
+   "i": 3,
+   "h": null,
+   "a": null,
+   "st": "upcoming",
+   "min": 0,
+   "ev": [],
+   "ph": 0,
+   "pa": 0,
+   "dt": "2026-12-20T20:00"
+  },
+  {
+   "id": 12,
+   "r": 2,
+   "i": 0,
+   "h": null,
+   "a": null,
+   "st": "upcoming",
+   "min": 0,
+   "ev": [],
+   "ph": 0,
+   "pa": 0,
+   "dt": "2026-12-26T17:00"
+  },
+  {
+   "id": 13,
+   "r": 2,
+   "i": 1,
+   "h": null,
+   "a": null,
+   "st": "upcoming",
+   "min": 0,
+   "ev": [],
+   "ph": 0,
+   "pa": 0,
+   "dt": "2026-12-27T20:00"
+  },
+  {
+   "id": 14,
+   "r": 3,
+   "i": 0,
+   "h": null,
+   "a": null,
+   "st": "upcoming",
+   "min": 0,
+   "ev": [],
+   "ph": 0,
+   "pa": 0,
+   "dt": "2027-01-02T17:00"
+  }
+ ]
+}

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Cup Manager – 16-Team Knockout</title>
+<meta name="claude:search" content="A 16-team football knockout tournament tracker with a bracket, a Google-style live match center, upcoming fixtures, lineups, top scorers and assists, and match history. An admin panel lets you edit scores, events, lineups and the full JSON data by hand.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f4f6f8;--card:#fff;--tx:#14181f;--mu:#667085;--bd:#dde2e8;--ac:#1a73e8;--lv:#d93025;--ok:#188038;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101419;--card:#1a2028;--tx:#e8ecf1;--mu:#93a0b0;--bd:#2c3540;--ac:#6ea8fe;--lv:#ff6b61;--ok:#5bd17f}}
+:root[data-theme="dark"]{--bg:#101419;--card:#1a2028;--tx:#e8ecf1;--mu:#93a0b0;--bd:#2c3540;--ac:#6ea8fe;--lv:#ff6b61;--ok:#5bd17f}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{padding:14px 16px 0;max-width:1100px;margin:auto}h1{margin:0 0 10px;font-size:20px}
+nav{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--bd)}
+nav button{background:none;border:0;border-bottom:3px solid transparent;color:var(--mu);padding:10px 12px;font:inherit;cursor:pointer;white-space:nowrap}
+nav button.on{color:var(--ac);border-color:var(--ac);font-weight:600}
+main{max-width:1100px;margin:auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:12px}
+.mu{color:var(--mu);font-size:13px}.lv{color:var(--lv);font-weight:700}.ok{color:var(--ok)}
+.br{display:flex;gap:14px;overflow-x:auto;padding-bottom:8px}.col{min-width:200px;flex:1;display:flex;flex-direction:column;justify-content:space-around;gap:10px}
+.col h3{margin:0;font-size:13px;color:var(--mu);text-transform:uppercase;letter-spacing:.04em}
+.mc{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:8px 10px;cursor:pointer}.mc:hover{border-color:var(--ac)}
+.tr{display:flex;justify-content:space-between;gap:8px;padding:2px 0}.w{font-weight:700}.l{color:var(--mu)}
+.sb{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;text-align:center;font-size:18px;font-weight:600;margin:10px 0}.big{font-size:34px}
+.c{text-align:center}.ev{display:flex;gap:8px;padding:5px 0;border-top:1px solid var(--bd)}.ev.a{flex-direction:row-reverse;text-align:right}
+.lu{display:grid;grid-template-columns:1fr 1fr;gap:12px}.lu div{padding:3px 0;border-top:1px solid var(--bd)}.lu b{display:inline-block;width:34px;color:var(--mu);font-weight:600;font-size:12px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:6px 4px;border-top:1px solid var(--bd)}td:last-child,th:last-child{text-align:right}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+label{display:block;font-size:12px;color:var(--mu);margin:8px 0 2px}
+input,select,textarea,button.b{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:7px 9px;max-width:100%}
+select,input{width:100%}textarea{width:100%;min-height:150px;font:12px/1.4 ui-monospace,Menlo,monospace}
+button.b{background:var(--ac);color:#fff;border:0;cursor:pointer;margin:8px 6px 0 0}button.b.s{background:var(--bd);color:var(--tx)}
+.row{display:flex;gap:8px}.row>*{flex:1}
+</style></head><body>
+<header><h1>⚽ Cup Manager · 16-Team Knockout</h1><nav id="nav"></nav></header>
+<main id="app"></main>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const RN=['Round of 16','Quarter-finals','Semi-finals','Final'];
+const TABS=[['bracket','Bracket'],['live','Live'],['fix','Fixtures'],['hist','History'],['stats','Stats'],['admin','Admin']];
+const SN=['Silva','Okafor','Mendes','Hartley','Novak','Duarte','Ibrahim','Larsen','Moreau','Tanaka','Reyes','Kovac','Bianchi','Oyelaran','Haddad','Fischer','Costa','Nakamura','Walsh','Petrov','Santos','Mbeki','Lindqvist','Ortega','Dubois','Rahman','Keller','Alvarez','Brandt','Yilmaz'];
+const POS=['GK','LB','CB','CB','RB','CM','CM','CM','LW','ST','RW'];
+const TN=['Arsenal','Man City','Liverpool','Chelsea','Tottenham','Man United','Newcastle','Aston Villa','Brighton','West Ham','Everton','Fulham','Wolves','Brentford','Crystal Palace','Leicester'];
+let D,tab='bracket',cur=null,adm=false,am=0,at=0,es='h',note='',draft=false;
+
+function def(){
+  const teams=TN.map((name,i)=>({id:i,name,players:POS.map((pos,j)=>({pos,name:'ABCDEFGHJKLMNPRST'[(i+j*2)%17]+'. '+SN[(i*11+j)%SN.length]}))}));
+  const matches=[];
+  [8,4,2,1].forEach((n,r)=>{for(let i=0;i<n;i++){
+    const day=[12+(i>>2),19+(i>>1),26+i,33][r];
+    const dt=new Date(Date.UTC(2026,11,day,17+(i%2)*3,0)).toISOString().slice(0,16);
+    matches.push({id:matches.length,r,i,h:r?null:i,a:r?null:15-i,st:'upcoming',min:0,ev:[],ph:0,pa:0,dt});
+  }});
+  return {teams,matches};
+}
+const isAdm=()=>{try{return localStorage.getItem('cupadm')==='1'}catch(e){return false}};
+async function load(){
+  try{const s=localStorage.getItem('cupdraft');if(s&&isAdm()){D=JSON.parse(s);draft=true;return}}catch(e){}
+  draft=false;
+  try{const r=await fetch('data.json?'+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;D=await r.json()}catch(e){if(!D)D=def()}
+}
+function save(){draft=true;try{localStorage.setItem('cupdraft',JSON.stringify(D))}catch(e){}render()}
+async function discard(){try{localStorage.removeItem('cupdraft')}catch(e){}note='Draft discarded.';await load();render()}
+const isLive=m=>m.st==='live'||m.st==='ht';
+const tn=id=>id==null?'TBD':D.teams[id].name;
+function score(m){let h=0,a=0;m.ev.forEach(e=>{if(e.type==='goal')e.t==='h'?h++:a++;else if(e.type==='og')e.t==='h'?a++:h++});return[h,a]}
+function teamsOf(m){if(m.r===0)return[m.h,m.a];const p=D.matches.filter(x=>x.r===m.r-1);return[winner(p[2*m.i]),winner(p[2*m.i+1])]}
+function winner(m){if(m.st!=='finished')return null;const s=score(m),T=teamsOf(m);
+  if(s[0]!==s[1])return T[s[0]>s[1]?0:1];if(m.ph!==m.pa)return T[m.ph>m.pa?0:1];return null}
+function status(m){if(m.st==='live')return`<span class="lv">● LIVE ${m.min}′</span>`;if(m.st==='ht')return'<span class="lv">HT</span>';
+  if(m.st==='finished'){return'FT'+(score(m)[0]===score(m)[1]?` (pens ${m.ph}–${m.pa})`:'')}return esc(m.dt.replace('T',' '))}
+const label=m=>{const T=teamsOf(m);return`${RN[m.r]} #${m.i+1}: ${tn(T[0])} v ${tn(T[1])}`};
+function open(id){cur=id;tab='live';render();scrollTo(0,0)}
+
+function mcard(m){const T=teamsOf(m),s=score(m),w=winner(m),sh=m.st!=='upcoming';
+  const row=(k)=>`<div class="tr ${w!=null&&w===T[k]?'w':w!=null?'l':''}"><span>${esc(tn(T[k]))}</span><span>${sh?s[k]:''}</span></div>`;
+  return`<div class="mc" onclick="open(${m.id})">${row(0)}${row(1)}<div class="mu">${status(m)}</div></div>`}
+
+function vBracket(){return`<div class="br">`+RN.map((n,r)=>`<div class="col"><h3>${n}</h3>${D.matches.filter(m=>m.r===r).map(mcard).join('')}</div>`).join('')+`</div>
+  ${(()=>{const f=D.matches[14],w=winner(f);return w!=null?`<div class="card c"><div class="mu">Champions</div><div class="big">🏆 ${esc(tn(w))}</div></div>`:''})()}`}
+
+function curM(){if(cur!=null)return D.matches[cur];
+  return D.matches.find(isLive)||D.matches.find(m=>m.st==='upcoming'&&teamsOf(m).every(x=>x!=null))||D.matches[14]}
+function vLive(){const m=curM(),T=teamsOf(m),s=score(m),known=T[0]!=null&&T[1]!=null;
+  const evs=[...m.ev].sort((x,y)=>x.min-y.min),ic={goal:'⚽',og:'⚽ OG',yellow:'🟨',red:'🟥'};
+  const lu=k=>T[k]==null?'<div class="mu">TBD</div>':D.teams[T[k]].players.map(p=>`<div><b>${esc(p.pos)}</b>${esc(p.name)}</div>`).join('');
+  return`<div class="card"><div class="mu c">${RN[m.r]} · ${esc(m.dt.replace('T',' '))}</div>
+  <div class="sb"><div>${esc(tn(T[0]))}</div><div class="big">${known&&m.st!=='upcoming'?s[0]+' – '+s[1]:'vs'}</div><div>${esc(tn(T[1]))}</div></div>
+  <div class="c">${status(m)}</div></div>
+  <div class="card"><h3 style="margin:0 0 6px">Timeline</h3>${evs.length?evs.map(e=>`<div class="ev ${e.t==='a'?'a':''}"><span class="mu">${e.min}′</span><span>${ic[e.type]||''} ${esc(e.p)}${e.a?` <span class="mu">(assist ${esc(e.a)})</span>`:''}</span></div>`).join(''):'<div class="mu">No events yet.</div>'}</div>
+  <div class="card"><h3 style="margin:0 0 6px">Lineups</h3><div class="lu"><section>${lu(0)}</section><section>${lu(1)}</section></div></div>`}
+
+function vList(arr,empty){return arr.length?arr.map(m=>`<div class="card" style="cursor:pointer" onclick="open(${m.id})"><div class="mu">${RN[m.r]} · ${status(m)}</div>
+  <div class="tr"><span>${esc(tn(teamsOf(m)[0]))}</span><b>${m.st==='upcoming'?'':score(m)[0]}</b></div><div class="tr"><span>${esc(tn(teamsOf(m)[1]))}</span><b>${m.st==='upcoming'?'':score(m)[1]}</b></div></div>`).join(''):`<div class="mu">${empty}</div>`}
+const vFix=()=>vList(D.matches.filter(m=>m.st!=='finished').sort((a,b)=>(isLive(b)-isLive(a))||a.dt.localeCompare(b.dt)),'No upcoming matches.');
+const vHist=()=>vList(D.matches.filter(m=>m.st==='finished').sort((a,b)=>b.dt.localeCompare(a.dt)),'No finished matches yet.');
+
+function vStats(){const g={},as={},y={},r={};
+  const add=(o,k,t)=>{const key=k+'|'+t;(o[key]=o[key]||{n:k,t,c:0}).c++};
+  D.matches.forEach(m=>{const T=teamsOf(m);m.ev.forEach(e=>{const t=tn(T[e.t==='h'?0:1]);
+    if(e.type==='goal'){add(g,e.p,t);if(e.a)add(as,e.a,t)}else if(e.type==='yellow')add(y,e.p,t);else if(e.type==='red')add(r,e.p,t)})});
+  const tb=(title,o)=>{const a=Object.values(o).sort((x,z)=>z.c-x.c||x.n.localeCompare(z.n)).slice(0,10);
+    return`<div class="card"><h3 style="margin:0 0 6px">${title}</h3>${a.length?`<table><tr><th>Player</th><th>Team</th><th>#</th></tr>${a.map(p=>`<tr><td>${esc(p.n)}</td><td class="mu">${esc(p.t)}</td><td><b>${p.c}</b></td></tr>`).join('')}</table>`:'<div class="mu">No data yet.</div>'}</div>`};
+  const fin=D.matches.filter(m=>m.st==='finished'),goals=fin.reduce((n,m)=>n+score(m).reduce((x,z)=>x+z,0),0);
+  return`<div class="card">Matches played: <b>${fin.length}</b> · Goals: <b>${goals}</b> · Avg: <b>${fin.length?(goals/fin.length).toFixed(2):'0'}</b></div>
+  <div class="g">${tb('Top scorers',g)}${tb('Top assists',as)}${tb('Yellow cards',y)}${tb('Red cards',r)}</div>`}
+
+function vAdmin(){
+  if(!adm)return`<div class="card" style="max-width:360px"><label>Admin password</label><input id="pw" type="password" placeholder="admin"><button class="b" onclick="login()">Unlock</button><div class="mu" id="msg">${esc(note)}</div></div>`;
+  const m=D.matches[am],T=teamsOf(m),opts=(arr,sel)=>arr.map(([v,t])=>`<option value="${v}" ${v==sel?'selected':''}>${esc(t)}</option>`).join('');
+  const pl=T[es==='h'?0:1]==null?[]:D.teams[T[es==='h'?0:1]].players.map(p=>[p.name,p.pos+' '+p.name]);
+  const both=T[0]!=null&&T[1]!=null,tm=D.teams[at];
+  return`<div class="card"><b>${draft?'Draft mode':'Viewing data.json'}</b><div class="mu">${draft?'Your edits are saved only in this browser. To publish them, copy the JSON at the bottom into data.json in your GitHub repo and commit.':'Visitors see data.json. Any edit you make here becomes a private draft until you commit it.'}</div>${draft?'<button class="b s" onclick="discard()">Discard draft and reload data.json</button>':''}<div class="mu" id="msg">${esc(note)}</div></div><div class="g">
+  <div class="card"><h3 style="margin:0">Match control</h3>
+   <label>Match</label><select onchange="am=+this.value;cur=am;render()">${opts(D.matches.map(x=>[x.id,label(x)]),am)}</select>
+   <div class="row"><div><label>Status</label><select onchange="setF('st',this.value)">${opts([['upcoming','Upcoming'],['live','Live'],['ht','Half-time'],['finished','Finished']],m.st)}</select></div>
+   <div><label>Minute</label><input type="number" min="0" max="130" value="${m.min}" onchange="setF('min',+this.value)"></div></div>
+   <label>Kick-off</label><input type="datetime-local" value="${m.dt}" onchange="setF('dt',this.value)">
+   <div class="row"><div><label>Penalties home</label><input type="number" min="0" value="${m.ph}" onchange="setF('ph',+this.value)"></div><div><label>Penalties away</label><input type="number" min="0" value="${m.pa}" onchange="setF('pa',+this.value)"></div></div>
+   ${m.r===0?`<div class="row"><div><label>Home team</label><select onchange="setF('h',+this.value)">${opts(D.teams.map(t=>[t.id,t.name]),m.h)}</select></div><div><label>Away team</label><select onchange="setF('a',+this.value)">${opts(D.teams.map(t=>[t.id,t.name]),m.a)}</select></div></div>`:'<div class="mu">Teams here come from the winners of earlier rounds.</div>'}
+   <div class="mu" style="margin-top:8px">Score is counted from goal events. A drawn match needs penalties to advance a winner.</div></div>
+  <div class="card"><h3 style="margin:0">Add event</h3>${both?`
+   <div class="row"><div><label>Type</label><select id="evT">${opts([['goal','Goal'],['og','Own goal'],['yellow','Yellow card'],['red','Red card']],'goal')}</select></div>
+   <div><label>Team</label><select onchange="es=this.value;render()">${opts([['h',tn(T[0])],['a',tn(T[1])]],es)}</select></div></div>
+   <label>Player</label><select id="evP">${opts(pl,'')}</select>
+   <label>Assist (goals only)</label><select id="evA">${opts([['','— none —'],...pl],'')}</select>
+   <label>Minute</label><input id="evM" type="number" min="0" max="130" value="${m.min}">
+   <button class="b" onclick="addEv()">Add event</button>`:'<div class="mu">Both teams must be known first.</div>'}
+   <h3 style="margin:14px 0 0">Events</h3>${m.ev.map((e,i)=>`<div class="ev"><span class="mu">${e.min}′</span><span style="flex:1">${e.type} · ${esc(e.p)} (${e.t==='h'?'H':'A'})${e.a?' ← '+esc(e.a):''}</span><button class="b s" style="margin:0;padding:2px 8px" onclick="delEv(${i})">✕</button></div>`).join('')||'<div class="mu">None.</div>'}</div>
+  <div class="card"><h3 style="margin:0">Lineup editor</h3>
+   <label>Team</label><select onchange="at=+this.value;render()">${opts(D.teams.map(t=>[t.id,t.name]),at)}</select>
+   <label>One player per line: POS Name</label><textarea id="lu">${esc(tm.players.map(p=>p.pos+' '+p.name).join('\n'))}</textarea>
+   <button class="b" onclick="saveLu()">Save lineup</button>
+   <button class="b s" onclick="shuffle()">Redraw Round of 16</button></div>
+  <div class="card"><h3 style="margin:0">JSON data</h3><div class="mu">This is the full content of data.json. Copy it into the file on GitHub and commit to publish. You can also paste edited JSON here and apply it.</div>
+   <textarea id="js" style="min-height:260px">${esc(JSON.stringify(D,null,1))}</textarea>
+   <button class="b" onclick="applyJs()">Apply JSON</button><button class="b s" onclick="resetAll()">Reset to defaults</button></div></div>`}
+
+function flash(t){note=t;const e=$('#msg');if(e)e.textContent=t}
+function login(){if($('#pw').value==='admin'){adm=true;try{localStorage.setItem('cupadm','1')}catch(e){}note='';render()}else flash('Wrong password.')}
+function setF(k,v){D.matches[am][k]=v;if(k==='st')cur=am;save()}
+function addEv(){const m=D.matches[am],e={min:+$('#evM').value||0,type:$('#evT').value,t:es,p:$('#evP').value};
+  if(['goal'].includes(e.type)&&$('#evA').value&&$('#evA').value!==e.p)e.a=$('#evA').value;
+  m.ev.push(e);m.min=Math.max(m.min,e.min);cur=am;note='Event added.';save()}
+function delEv(i){D.matches[am].ev.splice(i,1);save()}
+function saveLu(){const ps=$('#lu').value.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const i=l.indexOf(' ');return{pos:l.slice(0,i),name:l.slice(i+1)}});
+  if(ps.length<11)return flash('A lineup needs at least 11 lines.');D.teams[at].players=ps;note='Lineup saved.';save()}
+function shuffle(){if(D.matches.some(m=>m.st!=='upcoming'||m.ev.length))return flash('Cannot redraw once a match has started.');
+  const ids=D.teams.map(t=>t.id).sort(()=>Math.random()-.5);D.matches.slice(0,8).forEach((m,i)=>{m.h=ids[2*i];m.a=ids[2*i+1]});note='New draw made.';save()}
+function applyJs(){try{const j=JSON.parse($('#js').value);if(!j.teams||!j.matches)throw 0;D=j;note='JSON applied.';save()}catch(e){flash('Invalid JSON.')}}
+function resetAll(){D=def();cur=null;note='Reset.';save()}
+
+function render(){
+  $('#nav').innerHTML=TABS.map(([k,n])=>`<button class="${tab===k?'on':''}" onclick="tab='${k}';render()">${n}${k==='live'&&D.matches.some(isLive)?' <span class="lv">●</span>':''}</button>`).join('');
+  $('#app').innerHTML=({bracket:vBracket,live:vLive,fix:vFix,hist:vHist,stats:vStats,admin:vAdmin})[tab]();
+}
+window.addEventListener('storage',()=>{load().then(render)});
+setInterval(async()=>{if(draft||document.hidden)return;const o=JSON.stringify(D);await load();if(!draft&&JSON.stringify(D)!==o)render()},30000);
+load().then(render);
+</script></body></html>
